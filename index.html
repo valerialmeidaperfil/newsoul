@@ -1,48 +1,102 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alimente seu Pietro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Cabeçalho com placar, fase e vidas -->
+    <header class="painel-topo">
+      <div class="info-grupo">
+        <span class="etiqueta">Fase</span>
+        <strong id="texto-fase">1 / 5</strong>
       </div>
+      <div class="info-grupo">
+        <span class="etiqueta">Saudáveis</span>
+        <strong id="texto-pontos">0 / 50</strong>
+      </div>
+      <div class="info-grupo">
+        <span class="etiqueta">Vidas</span>
+        <strong id="texto-vidas" aria-label="3 vidas">❤️❤️❤️</strong>
+      </div>
+      <button type="button" id="btn-tema" class="btn-secundario" aria-label="Alternar tema claro ou escuro">
+        🌓 Tema
+      </button>
+    </header>
+
+    <!-- Dica educativa que aparece a cada acerto ou erro -->
+    <div id="barra-dica" class="barra-dica neutra" role="status" aria-live="polite">
+      Arraste o Pietro pelo gramado para pegar 50 comidas saudáveis!
     </div>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Área principal do piquenique -->
+    <section class="arena-piquenique" id="arena" aria-label="Área do jogo piquenique">
+      <!-- Nuvens decorativas no céu -->
+      <div class="nuvem nuvem-1" aria-hidden="true">☁️</div>
+      <div class="nuvem nuvem-2" aria-hidden="true">☁️</div>
+
+      <!-- Os alimentos caindo serão criados aqui pelo JavaScript -->
+      <div id="camada-itens"></div>
+
+      <!-- Toalha de piquenique e gramado -->
+      <div class="gramado" aria-hidden="true">
+        <div class="toalha-piquenique"></div>
+      </div>
+
+      <!-- Personagem Pietro com óculos -->
+      <div id="pietro" class="personagem-pietro" role="slider" aria-label="Personagem Pietro" tabindex="0">
+        <div class="pietro-cabeca">
+          <div class="pietro-rosto">😋</div>
+          <div class="pietro-oculos" aria-hidden="true">
+            <span class="lente"></span>
+            <span class="ponte"></span>
+            <span class="lente"></span>
+          </div>
+        </div>
+        <div class="pietro-nome">Pietro</div>
+      </div>
+
+      <!-- Tela Inicial sobreposta -->
+      <div id="tela-inicial" class="overlay-tela">
+        <h1>🧺 Alimente seu Pietro</h1>
+        <p>
+          Ajude o Pietro no piquenique! Pegue <strong>comidas saudáveis</strong> (frutas, verduras, água) e desvie de <strong>ultraprocessados ou lixo</strong>.
+        </p>
+        <ul class="regras-curtas">
+          <li>🎯 <strong>Meta:</strong> 50 alimentos saudáveis (5 fases)</li>
+          <li>❤️ <strong>Vidas:</strong> 3 chances (não deixe comida boa cair!)</li>
+          <li>👆 <strong>Controle:</strong> Clique e arraste o Pietro na tela</li>
+        </ul>
+        <button type="button" id="btn-iniciar" class="btn-principal">Começar Piquenique</button>
+      </div>
+
+      <!-- Tela Final (Vitória ou Fim de Jogo) -->
+      <div id="tela-final" class="overlay-tela oculto">
+        <h2 id="titulo-final">Fim de jogo!</h2>
+        <p id="mensagem-final"></p>
+        <div class="resumo-final">
+          <p>Comidas saudáveis pegas: <strong id="final-pontos">0</strong> de 50</p>
+          <p>Fase alcançada: <strong id="final-fase">1</strong> de 5</p>
+        </div>
+        <button type="button" id="btn-reiniciar" class="btn-principal">Jogar Novamente</button>
+      </div>
+    </section>
+
+    <!-- Controles acessíveis por botões (mínimo 44px) para teclado ou toque -->
+    <footer class="controles-rodape">
+      <button type="button" id="btn-esquerda" class="btn-controle" aria-label="Mover Pietro para a esquerda">
+        ⬅️ Esquerda
+      </button>
+      <span class="instrucao-arraste">Ou arraste o Pietro na tela</span>
+      <button type="button" id="btn-direita" class="btn-controle" aria-label="Mover Pietro para a direita">
+        Direita ➡️
+      </button>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>

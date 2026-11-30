@@ -1,38 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Capa de modelo de jogo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1120" />
-      <stop offset="1" stop-color="#1e3a8a" />
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64b5f6" />
+      <stop offset="100%" stop-color="#e1f5fe" />
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.07" />
-    </pattern>
+    <linearGradient id="gramado" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#66bb6a" />
+      <stop offset="100%" stop-color="#388e3c" />
+    </linearGradient>
   </defs>
 
-  <rect width="800" height="450" fill="url(#bg)" />
-  <rect width="800" height="450" fill="url(#grid)" />
-  <circle cx="690" cy="60" r="150" fill="#3b82f6" opacity="0.2" />
+  
+  <rect width="1280" height="720" fill="url(#ceu)" />
 
-  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
-    <text x="56" y="72" fill="#93c5fd" font-size="15" font-weight="800" letter-spacing="4">JOGOS VR</text>
+  
+  <circle cx="1110" cy="120" r="65" fill="#ffd54f" />
+  <circle cx="1110" cy="120" r="50" fill="#ffca28" />
 
-    <g transform="translate(520 130)">
-      <circle cx="90" cy="90" r="86" fill="none" stroke="#334155" stroke-width="14" />
-      <circle cx="90" cy="90" r="56" fill="none" stroke="#f59e0b" stroke-width="14" />
-      <circle cx="90" cy="90" r="26" fill="#3b82f6" />
-      <circle cx="90" cy="90" r="8" fill="#ffffff" />
-    </g>
+  
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="180" cy="130" r="42" />
+    <circle cx="225" cy="120" r="52" />
+    <circle cx="275" cy="132" r="40" />
+    <rect x="180" y="130" width="95" height="42" rx="20" />
 
-    <text x="56" y="280" fill="#ffffff" font-size="54" font-weight="900" letter-spacing="-1.5">Seu jogo aqui</text>
-    <text x="58" y="320" fill="#bfdbfe" font-size="19" font-weight="600">Copie esta pasta, troque o conteúdo e entregue.</text>
-
-    <g transform="translate(58 352)">
-      <rect width="128" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="64" y="22" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">pasta-modelo</text>
-    </g>
-    <g transform="translate(198 352)">
-      <rect width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="75" y="22" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">HTML + CSS + JS</text>
-    </g>
+    <circle cx="840" cy="170" r="36" />
+    <circle cx="880" cy="160" r="46" />
+    <circle cx="925" cy="172" r="35" />
+    <rect x="840" y="170" width="85" height="36" rx="18" />
   </g>
+
+  
+  <rect x="0" y="530" width="1280" height="190" fill="url(#gramado)" />
+  <rect x="0" y="524" width="1280" height="10" fill="#2e7d32" />
+
+  
+  <polygon points="340,660 940,660 880,555 400,555" fill="#ffffff" stroke="#d32f2f" stroke-width="4" />
+  <polygon points="400,555 520,555 490,660 340,660" fill="#e53935" opacity="0.85" />
+  <polygon points="640,555 760,555 790,660 640,660" fill="#e53935" opacity="0.85" />
+
+  
+  <g transform="translate(640, 515)">
+    <circle cx="0" cy="0" r="68" fill="#ffcc80" stroke="#e65100" stroke-width="6" />
+    
+    <circle cx="-22" cy="-14" r="6" fill="#3e2723" />
+    <circle cx="22" cy="-14" r="6" fill="#3e2723" />
+    
+    <rect x="-40" y="-26" width="34" height="24" rx="6" fill="#ffffff" fill-opacity="0.3" stroke="#212121" stroke-width="4" />
+    <rect x="6" y="-26" width="34" height="24" rx="6" fill="#ffffff" fill-opacity="0.3" stroke="#212121" stroke-width="4" />
+    <line x1="-6" y1="-15" x2="6" y2="-15" stroke="#212121" stroke-width="4" />
+    <line x1="-40" y1="-16" x2="-54" y2="-20" stroke="#212121" stroke-width="4" />
+    <line x1="40" y1="-16" x2="54" y2="-20" stroke="#212121" stroke-width="4" />
+    
+    <circle cx="-36" cy="8" r="8" fill="#ff8a65" opacity="0.7" />
+    <circle cx="36" cy="8" r="8" fill="#ff8a65" opacity="0.7" />
+    
+    <path d="M -22 14 Q 0 36 22 14" fill="none" stroke="#3e2723" stroke-width="6" stroke-linecap="round" />
+    
+    <rect x="-46" y="42" width="92" height="26" rx="13" fill="#fff3e0" stroke="#e65100" stroke-width="3" />
+    <text x="0" y="60" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#4e342e">PIETRO</text>
+  </g>
+
+  
+  <g transform="translate(380, 350)">
+    <circle cx="0" cy="0" r="44" fill="#ffffff" opacity="0.85" />
+    <circle cx="0" cy="4" r="24" fill="#e53935" />
+    <path d="M 0 -20 Q 10 -34 20 -26 Q 10 -16 0 -20" fill="#43a047" />
+    <rect x="-2" y="-28" width="4" height="10" fill="#5d4037" />
+  </g>
+
+  
+  <g transform="translate(900, 330)">
+    <circle cx="0" cy="0" r="44" fill="#ffffff" opacity="0.85" />
+    <circle cx="0" cy="4" r="24" fill="#fb8c00" />
+    <circle cx="0" cy="-20" r="5" fill="#43a047" />
+  </g>
+
+  
+  <g transform="translate(500, 270)">
+    <circle cx="0" cy="0" r="40" fill="#ffffff" opacity="0.85" />
+    <polygon points="-10,-12 10,-12 0,24" fill="#ff7043" />
+    <path d="M -8 -12 L -14 -24 M 0 -12 L 0 -26 M 8 -12 L 14 -24" stroke="#43a047" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  
+  <rect x="240" y="42" width="800" height="128" rx="24" fill="#ffffff" opacity="0.94" stroke="#388e3c" stroke-width="5" />
+  <text x="640" y="102" text-anchor="middle" font-family="sans-serif" font-size="48" font-weight="bold" fill="#1b5e20">
+    Alimente seu Pietro
+  </text>
+  <text x="640" y="144" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#ef6c00">
+    Ciências • Piquenique Saudável • 5 Fases
+  </text>
 </svg>
